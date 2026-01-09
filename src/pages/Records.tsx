@@ -50,23 +50,30 @@ const [priority, setPriority] = useState<"low" | "medium" | "high">("low");
     {
   key: "id",
   header: "Actions",
-  render: (_, row) => (
-    <Button
-      size="sm"
-      variant="ghost"
-      onClick={() => {
-        console.log("ADVANCE CLICKED", row.id, row.status);
-        changeStatus(
+  render: (_, row) => {
+    const isResolved = row.status === "resolved";
+
+    return (
+      <Button
+        size="sm"
+        variant="ghost"
+        disabled={isResolved}
+        title={isResolved ? "This record is already resolved" : "Advance status"}
+        onClick={() => {
+          if (isResolved) return;
+
+          changeStatus(
             row.id,
             row.status === "open"
               ? "in_progress"
               : "resolved"
           );
-      }}
-    >
-      Advance
-    </Button>
-  ),
+        }}
+      >
+        {isResolved ? "Resolved" : "Advance"}
+      </Button>
+    );
+  },
 },
 
 
