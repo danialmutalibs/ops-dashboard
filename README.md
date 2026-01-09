@@ -1,73 +1,65 @@
-# React + TypeScript + Vite
+# Operations Dashboard (Frontend)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A production-style internal operations dashboard built with React and TypeScript.  
+The project focuses on clean frontend architecture, predictable state management, and realistic workflows commonly found in enterprise environments.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## ✨ Features
 
-## React Compiler
+- Dashboard overview with operational KPIs
+- Records table with status and priority indicators
+- Controlled record lifecycle (open → in progress → resolved)
+- Create new records via modal
+- Centralized state management with Zustand
+- Clean separation between UI, state, and data layers
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🧱 Architecture Overview
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+The application follows a strict, predictable data flow:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- **UI Components**  
+  Responsible only for rendering and user interaction.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- **Store (Zustand)**  
+  Manages global state, loading flags, and mutations.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+- **Service Layer**  
+  Abstracts data access (currently mocked, easily replaceable with real APIs).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+This separation keeps the codebase maintainable and scalable.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
+
+## 🛠️ Tech Stack
+
+- React + TypeScript
+- Vite
+- Tailwind CSS
+- Zustand (state management)
+- React Router
+
+---
+
+## 📁 Project Structure
+
+src/
+├── app/ # App shell & routing
+├── components/ # Reusable UI & layout components
+├── pages/ # Route-level pages
+├── services/ # Data access layer
+├── store/ # Global state (Zustand)
+├── types/ # TypeScript contracts
+└── styles/ # Global styles
+
+
+---
+
+## 🚀 Getting Started
+
+```bash
+npm install
+npm run dev
