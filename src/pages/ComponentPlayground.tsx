@@ -42,13 +42,6 @@ export default function ComponentPlayground() {
 
       {/* Buttons */}
       <section className="space-y-4">
-        <div className="bg-red-500 text-white p-4 rounded mb-4">
-  Tailwind test block
-        </div>
-
-        <h1 className="text-3xl font-bold text-blue-600">
-            Tailwind Works
-        </h1>
         <h2 className="font-semibold">Buttons</h2>
         <div className="flex gap-3">
           <Button>Primary</Button>
