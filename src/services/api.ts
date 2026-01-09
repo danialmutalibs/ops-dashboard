@@ -1,6 +1,6 @@
-import type { RecordItem } from "../types/record";
+import type { RecordItem, RecordPriority } from "../types/record";
 
-const mockRecords: RecordItem[] = [
+let mockRecords: RecordItem[] = [
   {
     id: "1",
     title: "Login issue reported",
@@ -29,3 +29,33 @@ export async function fetchRecords(): Promise<RecordItem[]> {
   await new Promise((res) => setTimeout(res, 500));
   return mockRecords;
 }
+
+export async function createRecord(
+    title: string,
+    priority: RecordPriority
+): Promise<RecordItem> {
+  // Simulate network latency
+  await new Promise((res) => setTimeout(res, 500)); 
+    
+  const newRecord: RecordItem = {
+    id: crypto.randomUUID(),
+    title,
+    status: "open",
+    priority,
+    createdAt: new Date().toISOString().split("T")[0],
+  };
+
+  mockRecords = [...mockRecords, newRecord];
+  return newRecord;
+}
+
+export async function updateRecordStatus(
+    id: string,
+    status: RecordItem["status"]
+): Promise<void> {
+  // Simulate network latency
+  await new Promise((res) => setTimeout(res, 500));
+  mockRecords = mockRecords.map((record) =>
+    record.id === id ? { ...record, status } : record
+  );
+  }
